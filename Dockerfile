@@ -19,14 +19,10 @@ make \
 openssh-client \
 sudo \
 wine \
+wine64 \
 zip \
 zlib1g-dev \
 xxd
-
-# Workaround for electron packager
-RUN \
-echo -e '#!/bin/bash\nwine "$@"' > /usr/bin/wine64 && \
-chmod +x /usr/bin/wine64
 
 # Disable password prompt for sudo commands
 RUN echo '%sudo ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers
